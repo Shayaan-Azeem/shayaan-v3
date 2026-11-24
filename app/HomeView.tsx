@@ -108,7 +108,7 @@ export default function Home() {
         </p>
       </ReadMore>
       <p className={styles.small}>
-        You can find me on <A href="https://x.com/shayaan">X</A> and{" "}
+        You can find me on <A href="https://x.com/shayaan_azeem">X</A> and{" "}
         <A href="https://www.linkedin.com/in/shayaan-azeem">LinkedIn</A>, or
         reach me via <CopyEmail />.
       </p>
