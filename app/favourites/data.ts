@@ -44,6 +44,13 @@ export const FAVOURITES: Favourite[] = [
     previewShape: "portrait",
   },
   {
+    title: "Swades — Ashutosh Gowariker",
+    kind: "Movie",
+    href: "https://www.imdb.com/title/tt0367110/",
+    preview: "/previews/favourites/swades.jpg",
+    previewShape: "portrait",
+  },
+  {
     title: "How to Do Philosophy — Paul Graham",
     kind: "Essay",
     href: "https://paulgraham.com/philosophy.html",
