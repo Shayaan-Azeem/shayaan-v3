@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import BackpackSite from "../components/BackpackSite";
-import { BACKPACK_ROUTES } from "../lib/backpackNavigation";
-
-export const metadata: Metadata = BACKPACK_ROUTES["/forus"];
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <BackpackSite initialPath="/forus" />;
+  redirect("https://build.forus.com/ehr-browser-automation-ai-agents");
 }
