@@ -37,7 +37,7 @@ test("routing is an explicit allowlist with direct-link titles and descriptions"
     else assert.ok(metadata.title.includes("Shayaan Azeem"));
     assert.ok(metadata.description.length > 20);
   }
-  for (const path of ["/missing", "/projects/unknown", "/PROJECTS", "constructor", "__proto__", "https://example.com/projects"]) {
+  for (const path of ["/forus", "/forus/", "/missing", "/projects/unknown", "/PROJECTS", "constructor", "__proto__", "https://example.com/projects"]) {
     assert.equal(getBackpackPath(path), null);
   }
 });
