@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThumbnailImage from "./ThumbnailImage";
 import BackpackLink from "./BackpackLink";
 import { groupBy } from "../lib/group";
 import styles from "../page.module.css";
@@ -72,7 +72,7 @@ export default function DatedEntryList({
                         className={`${styles.shot} ${entry.coverBackground ? styles.framedShot : ""}`}
                         style={entry.coverBackground ? { background: entry.coverBackground } : undefined}
                       >
-                        <Image
+                        <ThumbnailImage
                           src={image}
                           alt=""
                           width={width}

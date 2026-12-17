@@ -1,6 +1,7 @@
 export type HomeProject = {
   title: string;
   image: string;
+  thumbnailVideo?: { src: string; position: string };
   thumbnailBackground?: string;
   cropThumbnail?: boolean;
   href: string;
@@ -13,6 +14,7 @@ export const SELECTED_WORKS: HomeProject[] = [
   {
     title: "Can an agent make money entirely on its own?",
     image: "/fieldnotes/the-trillium-company.jpg",
+    thumbnailVideo: { src: "/projects/trillium-peter-preview.mp4", position: "85% center" },
     href: "https://thetrilliumcompany.com/",
     links: [
       { label: "writeup", href: "https://thetrilliumcompany.com/" },
@@ -22,8 +24,7 @@ export const SELECTED_WORKS: HomeProject[] = [
   },
   {
     title: "Teaching agents to automate EHRs",
-    image: "/forus/prescription-workflow.webp",
-    thumbnailBackground: "linear-gradient(135deg, #d8c5ff, #b290ff)",
+    image: "/forus/ehr-chart-silhouette.svg",
     href: "https://build.forus.com/ehr-browser-automation-ai-agents",
     period: "2026",
   },

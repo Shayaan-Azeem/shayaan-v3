@@ -26,9 +26,7 @@ export const POSTS: DatedEntry[] = [
   {
     title: "Knowing When to Stop Using Agents",
     date: "2026-09-12",
-    images: ["/forus/prescription-workflow.webp"],
-    coverBackground: "linear-gradient(135deg, #d8c5ff 0%, #b290ff 100%)",
-    imageSizes: "80px",
+    images: ["/forus/ehr-chart-silhouette.svg"],
     href: "https://build.forus.com/ehr-browser-automation-ai-agents",
   },
   {

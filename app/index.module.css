@@ -30,11 +30,11 @@
 }
 
 .projectRow { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 16px; padding-block: 12px; }
-.projectThumbnail { display: block; width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #eeeeec; border: 1px solid #e5e5e2; }
+.projectThumbnail { display: block; width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #eeeeec; }
 .projectText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .projectText .meta { max-width: none; text-align: left; }
 .projectText .title { letter-spacing: 0; }
-.thumbnailLink { display: block; border-radius: 8px; }
+.thumbnailLink { position: relative; display: block; border-radius: 8px; }
 .croppedThumbnail { overflow: hidden; }
 .croppedThumbnail .projectThumbnail { transform: scale(1.06); }
 
