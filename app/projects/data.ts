@@ -7,11 +7,8 @@ export type Project = {
   video?: string;
   mediaFit?: "contain";
   videoEffect?: "halftone" | "ascii";
-  imageEffect?: "ascii";
   shortMedia?: boolean;
   period?: string;
-  award?: string;
-  featured?: boolean;
   overlayLogo?: string;
   overlayText?: string;
 };
@@ -22,24 +19,22 @@ export const PROJECTS: Project[] = [
     category: "work",
     desc: "I joined Forus as engineer #26, working across browser agents, agent harnesses, and backend infrastructure to help patients get their medication faster. I was there as the company raised its Series B through Series C.",
     images: ["/forus.svg"],
-    href: "/forus",
+    href: "https://build.forus.com/ehr-browser-automation-ai-agents",
     video: "/projects/forus-preview.mp4",
     overlayLogo: "/projects/forus-light.svg",
     shortMedia: true,
     period: "2026",
-    featured: true,
   },
   {
     title: "General Learning",
     category: "work",
     desc: "Over Fall 2025, I worked at General Learning as a software engineer. Built and shipped new features used by 600K+ students. Learnt a lot and worked with some of the coolest people.",
-    images: ["/projects/revisiondojo.png"],
+    images: ["/projects/revisiondojo.webp"],
     href: "https://www.generallearning.com/",
     video: "/projects/revisiondojo-source.mp4",
     videoEffect: "halftone",
     overlayText: "General Learning",
     period: "2025",
-    featured: true,
   },
   {
     title: "Library",
@@ -54,7 +49,7 @@ export const PROJECTS: Project[] = [
     title: "Do-Eve",
     category: "project",
     desc: "Poke, but for computer use. Built an iMessage agent that can use your laptop for you. It opens apps, runs scripts, organizes files, and handles random tasks just by texting it.",
-    images: ["/projects/doeve.png"],
+    images: ["/projects/doeve.webp"],
     href: "https://devpost.com/software/do-eve",
   },
   {
@@ -65,8 +60,6 @@ export const PROJECTS: Project[] = [
     href: "https://devpost.com/software/coach-bob",
     video: "/projects/coachbob-film.mp4",
     videoEffect: "ascii",
-    award: "Hack The North Winner",
-    featured: true,
   },
   {
     title: "Murph-E",
@@ -77,7 +70,6 @@ export const PROJECTS: Project[] = [
     video: "/projects/murph-e-preview.mp4",
     videoEffect: "ascii",
     shortMedia: true,
-    featured: true,
   },
   {
     title: "TensorForest",
@@ -93,7 +85,7 @@ export const PROJECTS: Project[] = [
     title: "Performative Purity Test",
     category: "project",
     desc: "Shipped a performative purity test that mixed the summer's ‘performative’ trend with the Rice Purity Test. Accidentally went viral and trended on Twitter for two days.",
-    images: ["/projects/performativepurity.png"],
+    images: ["/projects/performativepurity.webp"],
     href: "https://performativepuritytest.com/",
   },
   {
@@ -107,7 +99,7 @@ export const PROJECTS: Project[] = [
     title: "Apocalypse Hacks",
     category: "community",
     desc: "Started Canada’s largest high school hackathon with 150 attendees and 40+ projects shipped. Zombie apocalypse theme. Raised $50K from Shopify, DoorDash, and others. Handled outreach, operations, sponsorships, and everything in between.",
-    images: ["/projects/apocalypse-hacks.jpg"],
+    images: ["/projects/apocalypse-hacks.webp"],
     href: "https://apocalypse.hackclub.com/",
   },
   {
@@ -131,21 +123,21 @@ export const PROJECTS: Project[] = [
       { label: "columbia.network", href: "http://www.columbia.network/" },
       " too.",
     ],
-    images: ["/projects/uwaterloonetwork.png"],
+    images: ["/projects/uwaterloonetwork.webp"],
     href: "https://uwaterloo.network/",
   },
   {
     title: "Shoppywrapped",
     category: "project",
     desc: "Spotify Wrapped, but for your shopping. Built with Shopify's Shop Mini framework. Shows your top shops, spending, and order history in a clean Stories-style recap. Won the Shopify Toronto Tech Week Hackathon.",
-    images: ["/projects/shoppy.png"],
+    images: ["/projects/shoppy.webp"],
     href: "https://github.com/ultratrikx/shoppy-wrapped/pulls",
   },
   {
     title: "Vibetype",
     category: "project",
     desc: "Built ‘Dia, but for Arc’ before Dia had sidebar tabs. An AI writing sidekick that lives in your browser. Highlight text to rewrite, expand, or clean it instantly. The sidebar reads your open tabs so it can help you draft much faster.",
-    images: ["/projects/vibetype.png"],
+    images: ["/projects/vibetype.webp"],
     href: "https://www.gptfixtsfor.me/",
   },
 ];

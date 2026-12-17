@@ -13,7 +13,6 @@
 .logoTrigger { display: inline-flex; vertical-align: -0.2em; text-decoration: none; transition: opacity 180ms; }
 .logo { display: block; width: 100px; height: auto; }
 .logoTrigger:hover { opacity: 0.75; }
-.trigger:focus-visible, .close:focus-visible { outline: 2px solid #e90003; outline-offset: 4px; }
 .overlay {
   position: fixed;
   inset: 0;

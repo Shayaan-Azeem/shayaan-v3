@@ -1,132 +1,117 @@
-import Image from "next/image";
-import type { ReactNode } from "react";
+import FeaturedProjectRow from "./projects/FeaturedProjectRow";
+import WebsiteList from "./components/WebsiteList";
 import CopyEmail from "./components/CopyEmail";
-import BackpackLink from "./components/BackpackLink";
+import Link from "./components/BackpackLink";
 import Layout from "./components/Layout";
-import ReadMore from "./components/ReadMore";
-import styles from "./page.module.css";
-import ProjectCard from "./projects/ProjectCard";
-import { PROJECTS } from "./projects/data";
+import { HOME_WRITING, SELECTED_WORKS } from "./homeData";
+import styles from "./index.module.css";
 
-const FEATURED_MEDIA_SIZES = "(max-width: 639px) calc(100vw - 40px), 291px";
-
-function Org({
-  src,
-  href,
-  children,
-}: {
-  src?: string;
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <BackpackLink
-      className={styles.org}
-      href={href}
-      target={href.startsWith("/") ? undefined : "_blank"}
-      rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
-    >
-      {src ? (
-        <Image
-          className={styles.inlineIcon}
-          src={src}
-          alt=""
-          width={20}
-          height={20}
-        />
-      ) : null}
-      {children}
-    </BackpackLink>
-  );
-}
-
-function A({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
+function isExternal(href: string) {
+  return !href.startsWith("/");
 }
 
 export default function Home() {
   return (
-    <Layout className={styles.homepage}>
-      <p className={styles.paragraph}>
-        I&rsquo;m a Software Engineer and a student at the{" "}
-        <button type="button" className={styles.skylineSpotlightTrigger} data-skyline-spotlight="waterloo" aria-label="University of Waterloo: highlight Engineering 7">University of Waterloo</button>.
-      </p>
-      <ReadMore
-        summaryClassName={styles.paragraph}
-        summary={
-          <>
-            Most recently, I was a Member of Technical Staff at{" "}
-            <Org
-              src="/forus.svg"
-              href="/forus"
-            >
-              Forus
-            </Org>{" "}
-            in <button type="button" className={styles.skylineSpotlightTrigger} data-skyline-spotlight="nyc" aria-label="New York City: show the NYC skyline section in Knicks colors">New York City</button>, building AI to make medication cheaper, faster,
-            and easier.
-          </>
-        }
-      >
-        <p className={styles.paragraph}>
-          Previously, I&rsquo;ve built products at{" "}
-          <Org href="https://www.generallearning.com/">
-            General Learning
-          </Org>
-          ,{" "}
-          <A href="https://tensorforest.com">
-            autonomous drones to predict forest fires
-          </A>
-          ,{" "}
-          <A
-            href="https://www.oakvillenews.org/success/new-oakville-robotics-club-now-listed-among-best-in-the-world-9958475"
-          >
-            one of the best robotics teams in Canada
-          </A>
-          ,{" "}
-          <A href="https://www.teenbuilders.club/">
-            communities for ambitious teenagers
-          </A>
-          ,{" "}
-          <A href="https://apocalypse.hackclub.com/">
-            Canada&rsquo;s largest high school hackathon
-          </A>{" "}
-          and{" "}
-          <A href="https://www.instagram.com/starthackclub/">
-            @starthackclub
-          </A>
+    <Layout>
+      <div className={styles.intro}>
+        <p>
+          I am a student at the University of Waterloo and a Partner at{" "}
+          <a href="https://www.dormroomfund.com/" target="_blank" rel="noopener noreferrer">
+            Dorm Room Fund
+          </a>
           .
         </p>
-      </ReadMore>
-      <p className={styles.small}>
-        You can find me on <A href="https://x.com/shayaan_azeem">X</A> and{" "}
-        <A href="https://www.linkedin.com/in/shayaan-azeem">LinkedIn</A>, or
-        reach me via <CopyEmail />.
-      </p>
-      <section className={styles.homeProjects} aria-label="Selected projects">
-        <div
-          className={`${styles.homeProjectGrid} ${styles.homeFeaturedGrid}`}
-        >
-          {PROJECTS.filter((project) => project.featured).map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              mediaSizes={FEATURED_MEDIA_SIZES}
-              variant="featured"
-              showAward={false}
-              eager={index < 2}
-            />
-          ))}
-        </div>
+        <p>
+          Previously, I built applied AI to help patients get medication at{" "}
+          <a className={styles.inlineLink} href="https://forus.com/stories/forus-series-c" target="_blank" rel="noopener noreferrer">
+            Forus
+          </a>
+          , built{" "}
+          <a className={styles.inlineLink} href="https://tensorforest.com" target="_blank" rel="noopener noreferrer">
+            autonomous firefighting drones
+          </a>
+          , and worked on <WebsiteList />.
+        </p>
+        <p>
+          Find me on{" "}
+          <a href="https://x.com/shayaan_azeem" target="_blank" rel="noopener noreferrer">
+            X
+          </a>{" "}
+          or{" "}
+          <a href="https://www.linkedin.com/in/shayaan-azeem" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          , or say hi over <CopyEmail />.
+        </p>
+      </div>
+      <section className={styles.section} aria-labelledby="selected-projects">
+        <h2 id="selected-projects">Selected Works</h2>
+        <ul className={styles.list}>
+          {SELECTED_WORKS.map(project => {
+            const external = isExternal(project.href);
+            return (
+              <li key={project.title}>
+                <FeaturedProjectRow project={project}>
+                  <div className={styles.projectText}>
+                    <Link
+                      className={styles.title}
+                      href={project.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                    >
+                      {project.title}
+                    </Link>
+                    <span className={styles.meta}>{project.award || project.period}</span>
+                    {project.links ? (
+                      <div className={styles.projectLinks}>
+                        {project.links.map(link => {
+                          const linkExternal = isExternal(link.href);
+                          return (
+                            <Link
+                              key={link.label}
+                              href={link.href}
+                              target={linkExternal ? "_blank" : undefined}
+                              rel={linkExternal ? "noopener noreferrer" : undefined}
+                            >
+                              {link.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </div>
+                </FeaturedProjectRow>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section className={styles.section} aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <ul className={styles.list}>
+          {HOME_WRITING.map(post => {
+            const external = isExternal(post.href);
+            return (
+              <li key={post.href}>
+                <Link
+                  className={`${styles.row} ${styles.writingRow}`}
+                  href={post.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  <span className={styles.title}>{post.title}</span>
+                  <time className={styles.meta} dateTime={post.date}>{post.date.slice(0, 4)}</time>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link className={styles.more} href="/fieldnotes">
+          More{" "}
+          <svg className={styles.moreChevron} width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" />
+          </svg>
+        </Link>
       </section>
     </Layout>
   );

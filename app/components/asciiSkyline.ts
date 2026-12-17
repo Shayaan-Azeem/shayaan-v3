@@ -18,7 +18,7 @@ const PERMUTATION = [
   184, 84, 204, 176, 115, 121, 50, 45, 127, 4, 150, 254, 138, 236, 205, 93,
   222, 114, 67, 29, 24, 72, 243, 141, 128, 195, 78, 66, 215, 61, 156, 180,
 ];
-const HASH = [...PERMUTATION, ...PERMUTATION];
+const HASH = new Uint8Array([...PERMUTATION, ...PERMUTATION]);
 const mix = (a: number, b: number, amount: number) => a + amount * (b - a);
 const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
@@ -30,12 +30,15 @@ function gradient(hash: number, x: number, y: number, z: number) {
 }
 
 function noise(x: number, y: number, z: number) {
-  const X = Math.floor(x) & 255;
-  const Y = Math.floor(y) & 255;
-  const Z = Math.floor(z) & 255;
-  x -= Math.floor(x);
-  y -= Math.floor(y);
-  z -= Math.floor(z);
+  const fx = Math.floor(x);
+  const fy = Math.floor(y);
+  const fz = Math.floor(z);
+  const X = fx & 255;
+  const Y = fy & 255;
+  const Z = fz & 255;
+  x -= fx;
+  y -= fy;
+  z -= fz;
   const u = fade(x);
   const v = fade(y);
   const w = fade(z);
@@ -74,38 +77,75 @@ export function createCloudSkyMask(columns: number, rows: number, coverage: Floa
   return sky;
 }
 
+const CHAR_SPACE = 32;
+const CHAR_NEWLINE = 10;
+const CHAR_ZERO = 48;
+const CHAR_ONE = 49;
+
+const cellKindCache = new WeakMap<Float32Array, { columns: number; rows: number; kinds: Uint8Array }>();
+const decoder = new TextDecoder("ascii");
+let frameBuffer = new Uint8Array(0);
+
+function getCellKinds(coverage: Float32Array, columns: number, rows: number) {
+  const cached = cellKindCache.get(coverage);
+  if (cached && cached.columns === columns && cached.rows === rows) return cached.kinds;
+  // 0 = empty, 1 = thin outline ('1'), 2 = dense outline ('0'), 3 = animated fill
+  const kinds = new Uint8Array(columns * rows);
+  for (let row = 0; row < rows; row += 1) {
+    const rowOffset = row * columns;
+    for (let column = 0; column < columns; column += 1) {
+      const index = rowOffset + column;
+      const ink = coverage[index];
+      if (ink < 0.08) continue;
+      const outline = (column > 0 && coverage[index - 1] < 0.08)
+        || (column < columns - 1 && coverage[index + 1] < 0.08)
+        || (row > 0 && coverage[index - columns] < 0.08);
+      kinds[index] = outline ? (ink < 0.25 ? 1 : 2) : 3;
+    }
+  }
+  cellKindCache.set(coverage, { columns, rows, kinds });
+  return kinds;
+}
+
 export function renderAsciiSkyline(
   columns: number,
   rows: number,
   coverage: Float32Array,
   time: number,
 ) {
-  const lines: string[] = [];
+  if (columns < 1 || rows < 1) return "";
+  const total = (columns + 1) * rows - 1;
+  if (frameBuffer.length < total) frameBuffer = new Uint8Array(total);
+  const kinds = getCellKinds(coverage, columns, rows);
+  const timeX = time * 0.4;
+  const timeZ1 = time * 0.5;
+  const timeZ2 = time * 0.8;
+
+  let write = 0;
   for (let row = 0; row < rows; row += 1) {
-    let line = "";
+    const rowOffset = row * columns;
+    const rowY1 = row * 0.09;
+    const rowY2 = row * 0.18;
     for (let column = 0; column < columns; column += 1) {
-      const ink = coverage[row * columns + column];
-      if (ink < 0.08) {
-        line += " ";
-        continue;
+      const index = rowOffset + column;
+      const kind = kinds[index];
+      if (kind === 0) {
+        frameBuffer[write++] = CHAR_SPACE;
+      } else if (kind === 1) {
+        frameBuffer[write++] = CHAR_ONE;
+      } else if (kind === 2) {
+        frameBuffer[write++] = CHAR_ZERO;
+      } else {
+        // Only the ink shimmers; the skyline does not warp or lose its landmarks.
+        const density = 0.48
+          + 0.22 * noise(column * 0.045 + timeX, rowY1, timeZ1)
+          + 0.12 * noise(column * 0.16, rowY2, timeZ2);
+        // Zero has more ink than one, retaining the source's facade shading
+        // while the slow noise shifts the binary texture inside each building.
+        frameBuffer[write++] = density + (1 - coverage[index]) * 0.3 < 0.52 ? CHAR_ZERO : CHAR_ONE;
       }
-      const outline = (column > 0 && coverage[row * columns + column - 1] < 0.08)
-        || (column < columns - 1 && coverage[row * columns + column + 1] < 0.08)
-        || (row > 0 && coverage[(row - 1) * columns + column] < 0.08);
-      if (outline) {
-        // A steady, denser contour preserves thin spires and observation decks.
-        line += ink < 0.25 ? "1" : "0";
-        continue;
-      }
-      // Only the ink shimmers; the skyline does not warp or lose its landmarks.
-      const density = 0.48
-        + 0.22 * noise(column * 0.045 + time * 0.4, row * 0.09, time * 0.5)
-        + 0.12 * noise(column * 0.16, row * 0.18, time * 0.8);
-      // Zero has more ink than one, retaining the source's facade shading
-      // while the slow noise shifts the binary texture inside each building.
-      line += density + (1 - ink) * 0.3 < 0.52 ? "0" : "1";
     }
-    lines.push(line);
+    if (row < rows - 1) frameBuffer[write++] = CHAR_NEWLINE;
   }
-  return lines.join("\n");
+  return decoder.decode(frameBuffer.subarray(0, total));
 }

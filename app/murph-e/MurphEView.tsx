@@ -1,27 +1,61 @@
 import FootnoteLink from "./FootnoteLink";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import BackpackLink from "../components/BackpackLink";
-import articleStyles from "../forus/forus.module.css";
+import { isPlainNavigation, type BackpackPath } from "../lib/backpackNavigation";
 import styles from "./murph-e.module.css";
 import ArticleBody from "./ArticleBody";
 import AssemblyDiagram from "./AssemblyDiagram";
 
-export default function MurphEView() {
+const BACK_LABELS = {
+  "/": "Home",
+  "/projects": "Projects",
+  "/fieldnotes": "Fieldnotes",
+} as const;
+
+function ArrowLeftIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
+    </svg>
+  );
+}
+
+function ArrowUpRightIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  );
+}
+
+export default function MurphEView({ from }: { from?: BackpackPath | null }) {
+  const hasSource = from === "/" || from === "/projects" || from === "/fieldnotes";
+  const backHref = hasSource ? from : "/fieldnotes";
   return (
     <main id="main-content" tabIndex={-1}>
-      <nav className={articleStyles.navigation} aria-label="Article navigation">
-        <BackpackLink href="/fieldnotes"><ArrowLeft size={16} aria-hidden="true" /> Fieldnotes</BackpackLink>
+      <nav className={styles.articleNavigation} aria-label="Article navigation">
+        <BackpackLink
+          href={backHref}
+          onClick={(event) => {
+            if (!hasSource || !isPlainNavigation(event, event.currentTarget.target, event.currentTarget.hasAttribute("download"))) return;
+            event.preventDefault();
+            window.history.back();
+          }}
+        >
+          <ArrowLeftIcon /> {BACK_LABELS[backHref]}
+        </BackpackLink>
         <a href="https://devpost.com/software/arcade-l34jba" target="_blank" rel="noopener noreferrer">
-          Devpost <ArrowUpRight size={14} aria-hidden="true" />
+          Devpost <ArrowUpRightIcon />
         </a>
       </nav>
       <div className={styles.openingModel}>
         <AssemblyDiagram />
       </div>
-      <header className={articleStyles.hero}>
-        <h1 className={articleStyles.heroTitle}>Murph-E Arcade</h1>
-        <p className={articleStyles.heroMeta}>Hack the North 2026</p>
-        <p className={`${articleStyles.heroMeta} ${styles.team}`}>
+      <header className={styles.hero}>
+        <h1 className={styles.heroTitle}>Murph-E Arcade</h1>
+        <p className={styles.heroMeta}>Hack the North 2026</p>
+        <p className={`${styles.heroMeta} ${styles.team}`}>
           Team: <a href="https://x.com/zanebeeai" target="_blank" rel="noopener noreferrer">Zane Beeai</a>,{" "}
           <a href="https://x.com/sahitid_" target="_blank" rel="noopener noreferrer">Sahiti Dasari</a>, and{" "}
           <a href="https://x.com/tpypan" target="_blank" rel="noopener noreferrer">Tony Pan</a>.
@@ -40,8 +74,8 @@ export default function MurphEView() {
           </ol>
         </section>
         <footer className={styles.links}>
-          <a href="https://www.youtube.com/watch?v=EvnDM0o6ku0" target="_blank" rel="noopener noreferrer">Demo <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <a href="https://devpost.com/software/arcade-l34jba" target="_blank" rel="noopener noreferrer">Devpost <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="https://www.youtube.com/watch?v=EvnDM0o6ku0" target="_blank" rel="noopener noreferrer">Demo <ArrowUpRightIcon /></a>
+          <a href="https://devpost.com/software/arcade-l34jba" target="_blank" rel="noopener noreferrer">Devpost <ArrowUpRightIcon /></a>
         </footer>
       </article>
     </main>

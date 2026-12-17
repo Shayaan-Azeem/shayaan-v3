@@ -125,26 +125,24 @@ export function paintHalftoneFrame(
   context.fillStyle = "#000";
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = "#f4f4f2";
+  context.beginPath();
 
   for (let y = 0; y < rows; y += 1) {
+    const cy = (y + 0.5) * cellHeight;
+    const rowOffset = y * columns;
     for (let x = 0; x < columns; x += 1) {
-      const offset = (y * columns + x) * 4;
+      const offset = (rowOffset + x) * 4;
       const radius =
         Math.pow(brightnessAt(pixels, offset) / 255, 1.35) * maxRadius;
 
       if (radius < 0.35) continue;
 
-      context.beginPath();
-      context.arc(
-        (x + 0.5) * cellWidth,
-        (y + 0.5) * cellHeight,
-        radius,
-        0,
-        Math.PI * 2,
-      );
-      context.fill();
+      const cx = (x + 0.5) * cellWidth;
+      context.moveTo(cx + radius, cy);
+      context.arc(cx, cy, radius, 0, Math.PI * 2);
     }
   }
+  context.fill();
 }
 
 /**
@@ -178,7 +176,7 @@ export function useSampledVideo({
     const video = videoRef.current;
     if (!canvas || !video) return;
 
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { alpha: false });
     const sampler = createSampler(columns, rows);
     if (!context || !sampler) return;
 

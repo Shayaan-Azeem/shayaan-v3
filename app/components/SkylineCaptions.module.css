@@ -16,11 +16,6 @@
   cursor: pointer;
 }
 
-.landmark:focus-visible {
-  outline: 1px dashed #777;
-  outline-offset: 3px;
-}
-
 .cursor {
   position: fixed;
   top: 0;

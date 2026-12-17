@@ -1,5 +1,4 @@
 import Layout from "../components/Layout";
-import ViewPreview from "../components/ViewPreview";
 import { groupBy } from "../lib/group";
 import styles from "../page.module.css";
 import { FAVOURITES } from "./data";
@@ -16,33 +15,25 @@ export default function Favourites() {
               <span className={styles.favouritesKind}>{kind}</span>
               <div className={styles.favouritesRows}>
                 {favourites.map((favourite) => (
-                  <ViewPreview
+                  <a
                     key={favourite.href}
-                    src={favourite.preview}
-                    alt={`Preview of ${favourite.title}`}
-                    className={styles.favouriteRowPreview}
-                    shape={favourite.previewShape}
-                    fit={favourite.previewFit}
+                    className={styles.favouritesRow}
+                    href={favourite.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <a
-                      className={styles.favouritesRow}
-                      href={favourite.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <span className={styles.favouritesTitle}>
+                      {favourite.title}
+                    </span>
+                    <span
+                      className={styles.favouritesArrow}
+                      aria-hidden="true"
                     >
-                      <span className={styles.favouritesTitle}>
-                        {favourite.title}
-                      </span>
-                      <span
-                        className={styles.favouritesArrow}
-                        aria-hidden="true"
-                      >
-                        <svg viewBox="0 0 16 16" fill="none">
-                          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                        </svg>
-                      </span>
-                    </a>
-                  </ViewPreview>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                      </svg>
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>

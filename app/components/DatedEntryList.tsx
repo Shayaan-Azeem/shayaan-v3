@@ -39,6 +39,8 @@ export default function DatedEntryList({
   );
   const { width, height, sizes } = THUMBNAIL[thumbnail];
 
+  let rowIndex = 0;
+
   return (
     <section className={styles.writingSection} aria-label={label}>
       <div className={styles.writingList}>
@@ -46,7 +48,10 @@ export default function DatedEntryList({
           <div key={year} className={styles.writingYearGroup}>
             <span className={styles.writingYear}>{year}</span>
             <div className={styles.writingRows}>
-              {yearEntries.map((entry) => (
+              {yearEntries.map((entry) => {
+                const eager = rowIndex < 3;
+                rowIndex += 1;
+                return (
                 <BackpackLink
                   key={entry.href}
                   className={`${styles.card} ${styles.writingRow}`}
@@ -73,6 +78,7 @@ export default function DatedEntryList({
                           width={width}
                           height={height}
                           sizes={entry.imageSizes ?? sizes}
+                          loading={eager ? "eager" : "lazy"}
                           style={entry.imageScale ? { transform: `scale(${entry.imageScale})` } : undefined}
                         />
                       </span>
@@ -83,7 +89,8 @@ export default function DatedEntryList({
                     {formatDate(entry.date)}
                   </time>
                 </BackpackLink>
-              ))}
+                );
+              })}
             </div>
           </div>
         ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { flushSync } from "react-dom";
 import Home from "../HomeView";
 import Projects from "../projects/ProjectsView";
@@ -14,7 +14,7 @@ import { BackpackNavigationContext } from "./BackpackLink";
 
 // Eager imports are intentional: every route's UI and static content travels in
 // the initial backpack. Images and video remain separate, visibility-loaded assets.
-const VIEWS = {
+const VIEWS: Record<BackpackPath, ComponentType<{ from?: BackpackPath | null }>> = {
   "/": Home,
   "/projects": Projects,
   "/fieldnotes": Fieldnotes,
@@ -22,12 +22,12 @@ const VIEWS = {
   "/events": Events,
   "/favourites": Favourites,
   "/murph-e": MurphE,
-} satisfies Record<BackpackPath, typeof Home>;
+};
 
 export default function BackpackSite({ initialPath }: { initialPath: BackpackPath }) {
   // The server route supplies the initial URL, so direct links also have complete
   // prerendered HTML. Subsequent navigation is owned by local state.
-  const [path, setPath] = useState(initialPath);
+  const [{ path, from }, setRoute] = useState<{ path: BackpackPath; from: BackpackPath | null }>({ path: initialPath, from: null });
   const entryKey = useRef<string | null>(null);
   const positions = useRef(new Map<string, ScrollPosition>());
   const navigation = useMemo(() => createBackpackNavigation(initialPath, {
@@ -35,7 +35,11 @@ export default function BackpackSite({ initialPath }: { initialPath: BackpackPat
       if (entryKey.current) positions.current.set(entryKey.current, { x: window.scrollX, y: window.scrollY });
     },
     commit(nextPath) {
-      flushSync(() => setPath(nextPath));
+      const currentUrlPath = getBackpackPath(window.location.pathname);
+      // On popstate the URL already points at the destination entry.
+      const previousPath = currentUrlPath === nextPath ? window.history.state?.backpackFrom : currentUrlPath;
+      const from = typeof previousPath === "string" ? getBackpackPath(previousPath) : null;
+      flushSync(() => setRoute({ path: nextPath, from }));
     },
     push(nextPath) {
       const key = crypto.randomUUID();
@@ -57,6 +61,10 @@ export default function BackpackSite({ initialPath }: { initialPath: BackpackPat
     const key = window.history.state?.backpackKey ?? crypto.randomUUID();
     entryKey.current = key;
     window.history.replaceState({ ...window.history.state, backpackKey: key }, "");
+    const previousPath = window.history.state?.backpackFrom;
+    if (typeof previousPath === "string") {
+      setRoute((route) => ({ ...route, from: getBackpackPath(previousPath) }));
+    }
 
     const rememberScroll = () => {
       if (entryKey.current) positions.current.set(entryKey.current, { x: window.scrollX, y: window.scrollY });
@@ -91,7 +99,7 @@ export default function BackpackSite({ initialPath }: { initialPath: BackpackPat
   const View = VIEWS[path];
   return (
     <BackpackNavigationContext value={navigation.navigate}>
-      <View />
+      <View from={from} />
     </BackpackNavigationContext>
   );
 }

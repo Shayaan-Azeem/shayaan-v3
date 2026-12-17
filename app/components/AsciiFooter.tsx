@@ -52,9 +52,7 @@ export default function AsciiFooter() {
       if (text !== lastText) {
         lastText = text;
         base.textContent = text;
-        // Keep the intro highlights ready for their CSS hover/focus states,
-        // including a still frame when reduced motion is enabled.
-        glow.textContent = text;
+        if (glowActive) glow.textContent = text;
       }
       // Share the skyline's animation lifecycle at the more visible drift speed,
       // freezing offscreen, in hidden tabs, and with reduced motion.
@@ -106,14 +104,7 @@ export default function AsciiFooter() {
       columns = Math.ceil(root.clientWidth / Math.max(cell.width, 1));
       rows = Math.ceil(root.clientHeight / Math.max(cell.height, 1));
       if (images) {
-        coverage = sampleSkyline(images, columns * cell.width, rows * cell.height, columns, rows, setLandmarks, (bounds) => {
-          // Match the E7 artwork's actual sampled bounds at every viewport size.
-          root.style.setProperty("--waterloo-clip", bounds
-            ? `inset(${bounds.top}px ${Math.max(0, root.clientWidth - bounds.left - bounds.width)}px 0 ${bounds.left}px)`
-            : "inset(100%)");
-          root.style.setProperty("--waterloo-top", `${bounds?.top ?? 0}px`);
-          root.style.setProperty("--waterloo-height", `${bounds?.height ?? 0}px`);
-        });
+        coverage = sampleSkyline(images, columns * cell.width, rows * cell.height, columns, rows, setLandmarks);
         sky = createCloudSkyMask(columns, rows, coverage);
         lastCloudPaint = -Infinity;
       }

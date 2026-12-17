@@ -20,21 +20,27 @@ export const EVENTS: DatedEntry[] = [
     href: "https://partiful.com/e/zr95GkFlv9f1fNSqlr6w",
   },
   {
-    title: "Soma Capital Summer Social",
+    title: "NYC Summer Intern Social",
     date: "2026-06-24",
-    images: ["/events/soma-summer-social.png"],
+    images: ["/events/soma-summer-social.webp"],
     href: "https://partiful.com/e/09iPR2G33GLM4nCfLxE7",
+  },
+  {
+    title: "Waterloo Dinner with First Round Capital",
+    date: "2026-03-20",
+    images: ["/events/waterloo-first-round-dinner.jpg"],
+    href: "https://luma.com/c053uxth",
   },
   {
     title: "Waterloo Dinner with Soma Capital",
     date: "2026-03-19",
-    images: ["/events/waterloo-soma-dinner.png"],
+    images: ["/events/waterloo-soma-dinner.webp"],
     href: "https://luma.com/7v010r12",
   },
   {
     title: "Cursor @ Waterloo: Freeform",
     date: "2026-03-16",
-    images: ["/events/cursor-waterloo-freeform.png"],
+    images: ["/events/cursor-waterloo-freeform.webp"],
     href: "https://luma.com/wy1j9293",
   },
   {

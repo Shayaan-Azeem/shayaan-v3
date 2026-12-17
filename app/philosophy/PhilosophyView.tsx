@@ -35,10 +35,10 @@ export default function Philosophy() {
         </p>
         <figure className={styles.philosophyPhoto}>
           <Image
-            src="/philosophy-jacket.jpg"
+            src="/philosophy-jacket.webp"
             alt="Shayaan wearing a black Arc'teryx jacket with the opening of the Charles Bukowski quote embroidered inside the hood"
-            width={1378}
-            height={1838}
+            width={800}
+            height={1067}
             sizes="(max-width: 359px) calc(100vw - 40px), 320px"
           />
           <figcaption>

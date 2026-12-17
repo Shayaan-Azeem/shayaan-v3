@@ -37,6 +37,14 @@ export function cloudPlacements(columns: number, rows: number, seconds: number, 
   });
 }
 
+const CHAR_SPACE = 32;
+const CHAR_NEWLINE = 10;
+const CHAR_ZERO = 48;
+const CHAR_ONE = 49;
+
+const decoder = new TextDecoder("ascii");
+let cloudBuffer = new Uint8Array(0);
+
 // Move the complete rounded silhouette, rather than morphing a diffuse noise
 // field. All drawing remains clipped to open sky, above roofs and window panes.
 export function renderAsciiClouds(
@@ -48,27 +56,43 @@ export function renderAsciiClouds(
   cellAspect = 0.6,
 ) {
   if (columns < 1 || rows < 1) return "";
-  const cells = Array<string>(columns * rows).fill(" ");
+  const stride = columns + 1;
+  const total = stride * rows - 1;
+  if (cloudBuffer.length < total) cloudBuffer = new Uint8Array(total);
+  cloudBuffer.fill(CHAR_SPACE, 0, total);
+  for (let row = 0; row < rows - 1; row += 1) {
+    cloudBuffer[row * stride + columns] = CHAR_NEWLINE;
+  }
+
   if (mask) {
-    for (const cloud of cloudPlacements(columns, rows, seconds, mask.width / mask.height, cellAspect)) {
-      for (let row = cloud.top; row < Math.min(rows, cloud.top + cloud.height); row += 1) {
-        const sourceY = Math.min(mask.height - 1, Math.floor((row - cloud.top + 0.5) / cloud.height * mask.height));
-        for (let column = Math.max(0, Math.floor(cloud.left)); column < Math.min(columns, Math.ceil(cloud.left + cloud.width)); column += 1) {
-          const index = row * columns + column;
-          if (!sky[index]) continue;
+    const maskWidth = mask.width;
+    const maskHeight = mask.height;
+    const maskCoverage = mask.coverage;
+    for (const cloud of cloudPlacements(columns, rows, seconds, maskWidth / maskHeight, cellAspect)) {
+      const endRow = Math.min(rows, cloud.top + cloud.height);
+      const startCol = Math.max(0, Math.floor(cloud.left));
+      const endCol = Math.min(columns, Math.ceil(cloud.left + cloud.width));
+      const upperBand = cloud.height * 0.6;
+      for (let row = cloud.top; row < endRow; row += 1) {
+        const sourceY = Math.min(maskHeight - 1, Math.floor((row - cloud.top + 0.5) / cloud.height * maskHeight));
+        const skyRowOffset = row * columns;
+        const bufRowOffset = row * stride;
+        const maskRowOffset = sourceY * maskWidth;
+        const aboveRowOffset = (sourceY - 1) * maskWidth;
+        const inUpperBand = row - cloud.top < upperBand;
+        for (let column = startCol; column < endCol; column += 1) {
+          if (!sky[skyRowOffset + column]) continue;
           const localX = (column - cloud.left + 0.5) / cloud.width;
           if (localX < 0 || localX >= 1) continue;
-          const sourceX = Math.min(mask.width - 1, Math.floor((cloud.flip ? 1 - localX : localX) * mask.width));
-          const ink = mask.coverage[sourceY * mask.width + sourceX];
+          const sourceX = Math.min(maskWidth - 1, Math.floor((cloud.flip ? 1 - localX : localX) * maskWidth));
+          const ink = maskCoverage[maskRowOffset + sourceX];
           if (ink < 0.15) continue;
-          const above = sourceY > 0 ? mask.coverage[(sourceY - 1) * mask.width + sourceX] : 0;
+          const above = sourceY > 0 ? maskCoverage[aboveRowOffset + sourceX] : 0;
           // Clear rounded contour, with a quieter fill than the buildings.
-          cells[index] = ink < 0.5 ? "1" : above < 0.5 ? "0" : row - cloud.top < cloud.height * 0.6 ? "1" : "0";
+          cloudBuffer[bufRowOffset + column] = ink < 0.5 ? CHAR_ONE : above < 0.5 ? CHAR_ZERO : inUpperBand ? CHAR_ONE : CHAR_ZERO;
         }
       }
     }
   }
-  const lines = [];
-  for (let row = 0; row < rows; row += 1) lines.push(cells.slice(row * columns, (row + 1) * columns).join(""));
-  return lines.join("\n");
+  return decoder.decode(cloudBuffer.subarray(0, total));
 }

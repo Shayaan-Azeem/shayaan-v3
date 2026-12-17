@@ -3,7 +3,6 @@
 import Image from "next/image";
 import BackpackLink from "../components/BackpackLink";
 import { useRef, useState } from "react";
-import AsciiImage from "../components/AsciiImage";
 import AsciiVideo from "../components/AsciiVideo";
 import HalftoneVideo from "../components/HalftoneVideo";
 import useReducedMotion from "../components/useReducedMotion";
@@ -59,13 +58,7 @@ export default function ProjectMedia({
             project.overlayLogo ? styles.homeProjectImageBranded : ""
           } ${project.shortMedia ? styles.homeProjectImageShort : ""} ${project.mediaFit === "contain" ? styles.homeProjectImageContained : ""}`}
         >
-          {project.imageEffect === "ascii" ? (
-            <AsciiImage
-              src={project.images[0]}
-              alt={`${project.title} project preview rendered as ASCII art`}
-              className={styles.homeProjectAscii}
-            />
-          ) : project.videoEffect === "ascii" && project.video ? (
+          {project.videoEffect === "ascii" && project.video ? (
             <AsciiVideo
               src={project.video}
               poster={poster}

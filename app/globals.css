@@ -1,7 +1,7 @@
 :root {
-  --background: #ffffff;
-  --text: #171717;
-  --muted: #737373;
+  --background: #fafaf9;
+  --text: #16171a;
+  --muted: #70706e;
   --link-hover: #000000;
   --active: #000000;
   --border: #e5e5e5;
@@ -19,8 +19,8 @@ body {
   background-color: var(--background);
   color: var(--text);
   font-family:
-    var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
-    Arial, sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
@@ -45,10 +45,17 @@ button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
-:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-  border-radius: 2px;
+/* A line beneath the focused control keeps keyboard navigation visible. */
+:is(a, button, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: none;
+  box-shadow: 0 2px 0 currentColor;
+}
+
+@media (forced-colors: active) {
+  :is(a, button, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Navigation targets should not draw outlines around whole content blocks.
@@ -94,3 +101,5 @@ button, a {
     scroll-behavior: auto !important;
   }
 }
+
+::selection { background: #dededb; }

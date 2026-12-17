@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { X } from "lucide-react";
 import styles from "./image-preview.module.css";
 
 export default function InlineImagePreview({ label, src, alt, width, height, logo }: {
@@ -57,7 +56,14 @@ export default function InlineImagePreview({ label, src, alt, width, height, log
       <div className={`${styles.overlay} ${pinned ? styles.pinned : ""}`} onClick={dismiss}>
         <div id={previewId} className={styles.card} role="dialog" aria-modal={pinned || undefined}
           aria-label={`${label} preview`} onClick={(event) => event.stopPropagation()}>
-          {pinned && <button ref={closeButton} type="button" className={styles.close} aria-label={`Close ${label} preview`} onClick={dismiss}><X size={18} aria-hidden="true" /></button>}
+          {pinned && (
+            <button ref={closeButton} type="button" className={styles.close} aria-label={`Close ${label} preview`} onClick={dismiss}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          )}
           <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 720px) calc(100vw - 48px), 648px" />
         </div>
       </div>, document.body

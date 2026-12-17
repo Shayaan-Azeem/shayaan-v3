@@ -16,7 +16,7 @@ export default function Projects() {
         <ProjectsGallery items={PROJECTS.map((project, index) => ({
           title: project.title,
           category: project.category,
-          card: <ProjectCard project={project} mediaSizes={MEDIA_SIZES} variant="gallery" eager={index < 2} />,
+          card: <ProjectCard project={project} mediaSizes={MEDIA_SIZES} eager={index < 2} />,
         }))} />
       </section>
     </Layout>
