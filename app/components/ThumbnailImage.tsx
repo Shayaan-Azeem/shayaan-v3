@@ -8,7 +8,7 @@ export default function ThumbnailImage(props: ImageProps) {
     <>
       <Image {...props} className={`${props.className ?? ""} ${styles.screens}`} />
       <svg className={styles.overlay} viewBox="0 0 300 200" aria-hidden="true">
-        <g className={styles.agent} fill="#000">
+        <g className={styles.agent} fill="#5e37d7">
           <path d="M0 0L4 19L9 12L18 9Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round"/>
           <rect x="15" y="15" width="94" height="18" rx="3"/>
           <svg x="15" y="15" width="94" height="18" overflow="hidden">
