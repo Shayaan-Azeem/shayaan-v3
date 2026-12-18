@@ -54,22 +54,6 @@ export const HERO_SLIDES: CarouselSlide[] = [
   },
 ];
 
-function ChevronLeftIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
-
 export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -169,28 +153,6 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
               </button>
             );
           })}
-        </div>
-
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.arrowButton}
-            onClick={() => prev()}
-            aria-label="Previous slide"
-          >
-            <ChevronLeftIcon />
-          </button>
-          <span className={styles.counter} aria-live="polite">
-            {index + 1} / {slides.length}
-          </span>
-          <button
-            type="button"
-            className={styles.arrowButton}
-            onClick={() => next()}
-            aria-label="Next slide"
-          >
-            <ChevronRightIcon />
-          </button>
         </div>
       </div>
     </section>

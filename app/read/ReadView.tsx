@@ -19,15 +19,6 @@ function ArrowLeftIcon() {
   );
 }
 
-function ArrowUpRightIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </svg>
-  );
-}
-
 export default function ReadView({ from }: { from?: BackpackPath | null }) {
   const hasSource = from === "/" || from === "/projects" || from === "/fieldnotes";
   const backHref = hasSource ? from : "/projects";
@@ -45,9 +36,6 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
         >
           <ArrowLeftIcon /> {BACK_LABELS[backHref]}
         </BackpackLink>
-        <a href="https://read.shayaanazeem.com" target="_blank" rel="noopener noreferrer">
-          read.shayaanazeem.com <ArrowUpRightIcon />
-        </a>
       </nav>
 
       <ReadCarousel />
@@ -69,12 +57,9 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
 
           <h2>What it does</h2>
           <p>
-            Read keeps books, PDFs, saved web articles, and Kindle items in a single queue at{" "}
-            <a href="https://read.shayaanazeem.com" target="_blank" rel="noopener noreferrer">
-              read.shayaanazeem.com
-            </a>{" "}
-            alongside a native SwiftUI iPhone app installed through internal TestFlight. Save a link
-            from the browser or the iOS share sheet and it turns into a clean reading copy that
+            Read keeps books, PDFs, saved web articles, and Kindle items in a single queue across a
+            web app and a native SwiftUI iPhone app installed through internal TestFlight. Save a
+            link from the browser or the iOS share sheet and it turns into a clean reading copy that
             stays available offline.
           </p>
           <ul>
@@ -171,6 +156,17 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
           </p>
         </div>
 
+        <figure className={styles.desktopFrame}>
+          <Image
+            className={styles.desktopImage}
+            src="/read/desktop-light.webp"
+            alt="Read desktop web app showing the library and reader in light mode"
+            width={1600}
+            height={1000}
+            sizes="(max-width: 900px) calc(100vw - 40px), 860px"
+          />
+        </figure>
+
         <div className={styles.phonePair}>
           <figure className={`${styles.phoneFrame} ${styles.phoneFrameDark}`}>
             <Image
@@ -193,12 +189,6 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
             />
           </figure>
         </div>
-
-        <footer className={styles.footerLinks}>
-          <a href="https://read.shayaanazeem.com" target="_blank" rel="noopener noreferrer">
-            read.shayaanazeem.com <ArrowUpRightIcon />
-          </a>
-        </footer>
       </article>
     </main>
   );

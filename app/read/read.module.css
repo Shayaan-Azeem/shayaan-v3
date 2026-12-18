@@ -95,40 +95,6 @@
   object-fit: cover;
 }
 
-.controls {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.arrowButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
-}
-
-.arrowButton:hover {
-  color: var(--text);
-  border-color: var(--muted);
-}
-
-.counter {
-  min-width: 36px;
-  text-align: center;
-}
-
 .header {
   width: min(calc(100% - 40px), 600px);
   margin: 0 auto 28px;
@@ -234,28 +200,20 @@
   height: auto;
 }
 
-.footerLinks {
-  width: min(calc(100% - 40px), 600px);
-  margin: 40px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  font-size: 14px;
+.desktopFrame {
+  width: min(calc(100% - 40px), 860px);
+  margin: 32px auto 36px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3f3f1;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.12);
 }
 
-.footerLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.footerLinks a:hover {
-  color: var(--muted);
+.desktopImage {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 640px) {
@@ -278,9 +236,25 @@
   }
 
   .phoneTrio {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
     gap: 14px;
     margin: 24px auto 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .phoneTrio::-webkit-scrollbar {
+    display: none;
+  }
+
+  .phoneTrio .phoneFrame {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
   }
 
   .phoneFrame {
