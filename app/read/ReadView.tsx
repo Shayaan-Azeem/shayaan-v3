@@ -109,7 +109,12 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
           </p>
         </div>
 
-        <div className={styles.phoneTrio}>
+        <div
+          className={styles.phoneTrio}
+          role="region"
+          aria-label="iPhone reader screenshots"
+          tabIndex={0}
+        >
           <figure className={styles.phoneFrame}>
             <Image
               className={styles.phoneImage}
