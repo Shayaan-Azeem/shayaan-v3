@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
+import useReducedMotion from "../components/useReducedMotion";
 import styles from "./read.module.css";
 
 export type CarouselSlide =
@@ -21,13 +22,12 @@ export type CarouselSlide =
       height: number;
     };
 
-// Replace the first slide with `{ type: "video", src: "/read/hero-tilted-library.mp4", poster: "/read/hero-tilted-library.webp", ... }`
-// once the tilted phone video is ready.
 export const HERO_SLIDES: CarouselSlide[] = [
   {
-    type: "image",
-    src: "/read/hero-tilted-library.webp",
-    alt: "Read iPhone library view on a tilted phone",
+    type: "video",
+    src: "/read/read-motion.mp4",
+    poster: "/read/read-motion-poster.webp",
+    alt: "Read iPhone walkthrough from tilted library to reader, selection menu, highlights sheet, Focus mode, and dark mode",
     width: 1600,
     height: 1000,
   },
@@ -87,6 +87,7 @@ function ChevronRightIcon() {
 export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const reducedMotion = useReducedMotion();
   const active = slides[index];
 
   function selectSlide(nextIndex: number, moveThumbFocus = false) {
@@ -126,7 +127,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
             className={styles.stageMedia}
             src={active.src}
             poster={active.poster}
-            autoPlay
+            autoPlay={!reducedMotion}
             loop
             muted
             playsInline
