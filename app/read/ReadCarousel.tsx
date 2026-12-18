@@ -89,6 +89,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
   const [playing, setPlaying] = useState(false);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playbackToggleRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
   const active = slides[index];
 
@@ -109,6 +110,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
   }
 
   function selectSlide(nextIndex: number, moveThumbFocus = false) {
+    if (nextIndex !== index) setPlaying(false);
     setIndex(nextIndex);
     if (moveThumbFocus) thumbRefs.current[nextIndex]?.focus();
   }
@@ -122,13 +124,16 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
-    const thumbFocused = thumbRefs.current.includes(document.activeElement as HTMLButtonElement | null);
+    const activeEl = document.activeElement;
+    const moveThumbFocus =
+      thumbRefs.current.includes(activeEl as HTMLButtonElement | null) ||
+      activeEl === playbackToggleRef.current;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      prev(thumbFocused);
+      prev(moveThumbFocus);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      next(thumbFocused);
+      next(moveThumbFocus);
     }
   }
 
@@ -156,6 +161,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
               aria-label={active.alt}
             />
             <button
+              ref={playbackToggleRef}
               type="button"
               className={styles.playbackToggle}
               onClick={togglePlayback}
