@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/fieldnotes/:path*", headers: STATIC_ASSET_HEADERS },
       { source: "/forus/:path*", headers: STATIC_ASSET_HEADERS },
       { source: "/murph-e/:path*", headers: STATIC_ASSET_HEADERS },
+      { source: "/read/:path*", headers: STATIC_ASSET_HEADERS },
       { source: "/sites/:path*", headers: STATIC_ASSET_HEADERS },
     ];
   },

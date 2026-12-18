@@ -37,6 +37,14 @@ export const PROJECTS: Project[] = [
     period: "2025",
   },
   {
+    title: "Read",
+    category: "project",
+    desc: "A personal reading app for EPUBs, PDFs, saved web articles, and Kindle sync. Built as a Flask web app with a native SwiftUI iPhone app and KOReader WebDAV sync for articles, highlights, and reading position.",
+    images: ["/read/hero-tilted-library.webp"],
+    href: "/read",
+    period: "2026",
+  },
+  {
     title: "Library",
     category: "project",
     desc: "Built a personal Markdown editor and reading library with Cloudflare Workers. Keeps my writing, books, and blogs in one place, with reading lists and a bookshelf view.",

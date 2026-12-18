@@ -9,6 +9,7 @@ import Philosophy from "../philosophy/PhilosophyView";
 import Events from "../events/EventsView";
 import Favourites from "../favourites/FavouritesView";
 import MurphE from "../murph-e/MurphEView";
+import Read from "../read/ReadView";
 import { BACKPACK_ROUTES, createBackpackNavigation, getBackpackPath, type BackpackPath, type ScrollPosition } from "../lib/backpackNavigation";
 import { BackpackNavigationContext } from "./BackpackLink";
 
@@ -22,6 +23,7 @@ const VIEWS: Record<BackpackPath, ComponentType<{ from?: BackpackPath | null }>>
   "/events": Events,
   "/favourites": Favourites,
   "/murph-e": MurphE,
+  "/read": Read,
 };
 
 export default function BackpackSite({ initialPath }: { initialPath: BackpackPath }) {

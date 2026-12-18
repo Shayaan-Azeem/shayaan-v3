@@ -1,0 +1,160 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import useReducedMotion from "../components/useReducedMotion";
+import styles from "./read.module.css";
+
+export type CarouselSlide =
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+    }
+  | {
+      type: "video";
+      src: string;
+      poster: string;
+      alt: string;
+      width: number;
+      height: number;
+    };
+
+export const HERO_SLIDES: CarouselSlide[] = [
+  {
+    type: "video",
+    src: "/read/read-motion.mp4",
+    poster: "/read/read-motion-poster.webp",
+    alt: "Read iPhone walkthrough from tilted library to reader, selection menu, highlights sheet, Focus mode, and dark mode",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    type: "image",
+    src: "/read/iso-reader.webp",
+    alt: "Read iPhone reader view with highlights on a tilted phone",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    type: "image",
+    src: "/read/phones-features.webp",
+    alt: "Read text selection menu, Focus mode, and dark mode on iPhone",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    type: "image",
+    src: "/read/desktop-light.webp",
+    alt: "Read desktop web app in light mode",
+    width: 1600,
+    height: 1000,
+  },
+];
+
+export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
+  const [index, setIndex] = useState(0);
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  const active = slides[index];
+
+  useEffect(() => {
+    if (reducedMotion && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [reducedMotion]);
+
+  function selectSlide(nextIndex: number, moveThumbFocus = false) {
+    setIndex(nextIndex);
+    if (moveThumbFocus) thumbRefs.current[nextIndex]?.focus();
+  }
+
+  function prev(moveThumbFocus = false) {
+    selectSlide((index - 1 + slides.length) % slides.length, moveThumbFocus);
+  }
+
+  function next(moveThumbFocus = false) {
+    selectSlide((index + 1) % slides.length, moveThumbFocus);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const thumbFocused = thumbRefs.current.includes(document.activeElement as HTMLButtonElement | null);
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prev(thumbFocused);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      next(thumbFocused);
+    }
+  }
+
+  return (
+    <section
+      className={styles.carousel}
+      aria-label="Read app media gallery"
+      onKeyDown={handleKeyDown}
+    >
+      <div className={styles.stage}>
+        {active.type === "video" ? (
+          <video
+            key={active.src}
+            ref={videoRef}
+            className={styles.stageMedia}
+            src={active.src}
+            poster={active.poster}
+            autoPlay={!reducedMotion}
+            loop
+            muted
+            playsInline
+            aria-label={active.alt}
+          />
+        ) : (
+          <Image
+            key={active.src}
+            className={styles.stageMedia}
+            src={active.src}
+            alt={active.alt}
+            width={active.width}
+            height={active.height}
+            sizes="(max-width: 1000px) calc(100vw - 40px), 960px"
+            priority={index === 0}
+          />
+        )}
+      </div>
+
+      <div className={styles.carouselBar}>
+        <div className={styles.thumbs} role="tablist" aria-label="Select preview">
+          {slides.map((slide, slideIndex) => {
+            const thumbSrc = slide.type === "video" ? slide.poster : slide.src;
+            const selected = slideIndex === index;
+            return (
+              <button
+                key={slide.src}
+                ref={(el) => { thumbRefs.current[slideIndex] = el; }}
+                type="button"
+                role="tab"
+                tabIndex={selected ? 0 : -1}
+                aria-selected={selected}
+                aria-label={`Show slide ${slideIndex + 1} of ${slides.length}`}
+                className={`${styles.thumbButton} ${selected ? styles.thumbButtonActive : ""}`}
+                onClick={() => selectSlide(slideIndex)}
+              >
+                <Image
+                  className={styles.thumbImage}
+                  src={thumbSrc}
+                  alt=""
+                  width={128}
+                  height={80}
+                  sizes="64px"
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
