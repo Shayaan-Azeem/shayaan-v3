@@ -44,29 +44,6 @@
   object-fit: cover;
 }
 
-.playbackToggle {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 999px;
-  background: rgba(250, 250, 249, 0.88);
-  color: var(--text);
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.playbackToggle:hover {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.16);
-}
-
 .carouselBar {
   margin-top: 12px;
   display: flex;
@@ -193,6 +170,15 @@
 
 .prose p {
   margin-bottom: 20px;
+}
+
+.prose ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+
+.prose li + li {
+  margin-top: 8px;
 }
 
 .prose h2 {

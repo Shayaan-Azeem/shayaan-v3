@@ -54,26 +54,35 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
 
       <header className={styles.header}>
         <h1 className={styles.title}>Read</h1>
-        <p className={styles.subtitle}>A calm personal reading app for web and iPhone</p>
+        <p className={styles.subtitle}>A personal reading app for web, iPhone, and Kindle</p>
         <p className={styles.meta}>2026</p>
       </header>
 
       <article className={styles.article} aria-label="Read project writeup">
         <div className={styles.prose}>
+          <h2>Inspiration</h2>
           <p>
-            I built a personal reading app for EPUBs, PDFs, saved web articles, and Kindle imports.
-            It runs as a Flask web app at{" "}
+            My reading was split across too many places: browser tabs, PDFs, EPUBs, newsletters,
+            and my Kindle. I wanted one calm, minimal reading app in the spirit of Matter and Berry
+            eReader where everything I read, highlight, and save lives in one place that I own.
+          </p>
+
+          <h2>What it does</h2>
+          <p>
+            Read keeps books, PDFs, saved web articles, and Kindle items in a single queue at{" "}
             <a href="https://read.shayaanazeem.com" target="_blank" rel="noopener noreferrer">
               read.shayaanazeem.com
             </a>{" "}
-            behind my Google sign in, alongside a native SwiftUI iPhone app installed through
-            internal TestFlight.
+            alongside a native SwiftUI iPhone app installed through internal TestFlight. Save a link
+            from the browser or the iOS share sheet and it turns into a clean reading copy that
+            stays available offline.
           </p>
-          <p>
-            The goal was a quiet, minimal place to read in the spirit of Matter and Berry eReader.
-            Save a link from the browser or the iOS share extension and it turns into a clean
-            reading copy that stays available offline.
-          </p>
+          <ul>
+            <li>Highlights in yellow, green, blue, and rose with passage notes and a highlights sheet</li>
+            <li>Focus mode to dim surrounding paragraphs, dark mode, and switchable reading fonts</li>
+            <li>Full text search across articles, books, notes, and imported highlights</li>
+            <li>Imports from Matter, Pocket, Instapaper, Readwise, and Omnivore, plus Markdown and CSV export</li>
+          </ul>
         </div>
 
         <div className={styles.phonePair}>
@@ -100,12 +109,18 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
         </div>
 
         <div className={styles.prose}>
-          <h2>Reading and highlights</h2>
+          <h2>Kindle sync</h2>
           <p>
-            Passages can be highlighted in yellow, green, blue, or rose, with notes attached to any
-            highlight and a highlights sheet to scan or jump back to saved lines. You can switch
-            reading fonts, read in dark mode, or turn on Focus mode to dim surrounding paragraphs
-            while you read.
+            Read connects directly to my Kindle setup running KOReader over Koofr WebDAV. When I
+            save a web article, the server can automatically package it as a clean EPUB with
+            headings, links, and images and drop it into my Kindle Library folder so it shows up on
+            the Kindle. I can also bundle a batch of saved articles into a single EPUB for Send to
+            Kindle.
+          </p>
+          <p>
+            Syncing also pulls highlights and notes back from KOReader&apos;s AnnotationSync folder
+            and attaches them to the original item in Read, so highlights from my Kindle sit right
+            next to highlights from my phone and laptop.
           </p>
         </div>
 
@@ -143,11 +158,16 @@ export default function ReadView({ from }: { from?: BackpackPath | null }) {
         </div>
 
         <div className={styles.prose}>
-          <h2>Sync between web and phone</h2>
+          <h2>How it works</h2>
           <p>
-            The iPhone app pairs with the server once through a Google authenticated pairing page
-            and stores a device token. From there, the library, highlights, notes, and reading
-            position stay in sync between desktop and phone.
+            The backend is a Flask app backed by SQLite and a local file vault, served behind Caddy
+            and Google OAuth so the library stays private. On desktop it runs as a fast web app with
+            offline downloads and a command palette.
+          </p>
+          <p>
+            The SwiftUI iPhone app pairs once through a Google authenticated pairing page and stores
+            a bearer device token. From there, the library, highlights, notes, and reading position
+            stay in sync across web, phone, and Kindle.
           </p>
         </div>
 

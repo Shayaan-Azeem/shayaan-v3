@@ -40,13 +40,6 @@ export const HERO_SLIDES: CarouselSlide[] = [
   },
   {
     type: "image",
-    src: "/read/phones-dark.webp",
-    alt: "Read iOS library, reader, and highlights sheet on a dark background",
-    width: 1600,
-    height: 1000,
-  },
-  {
-    type: "image",
     src: "/read/phones-features.webp",
     alt: "Read text selection menu, Focus mode, and dark mode on iPhone",
     width: 1600,
@@ -56,13 +49,6 @@ export const HERO_SLIDES: CarouselSlide[] = [
     type: "image",
     src: "/read/desktop-light.webp",
     alt: "Read desktop web app in light mode",
-    width: 1600,
-    height: 1000,
-  },
-  {
-    type: "image",
-    src: "/read/desktop-dark.webp",
-    alt: "Read desktop web app in dark mode",
     width: 1600,
     height: 1000,
   },
@@ -86,10 +72,8 @@ function ChevronRightIcon() {
 
 export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playbackToggleRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
   const active = slides[index];
 
@@ -99,18 +83,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
     }
   }, [reducedMotion]);
 
-  function togglePlayback() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }
-
   function selectSlide(nextIndex: number, moveThumbFocus = false) {
-    if (nextIndex !== index) setPlaying(false);
     setIndex(nextIndex);
     if (moveThumbFocus) thumbRefs.current[nextIndex]?.focus();
   }
@@ -124,16 +97,13 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
-    const activeEl = document.activeElement;
-    const moveThumbFocus =
-      thumbRefs.current.includes(activeEl as HTMLButtonElement | null) ||
-      activeEl === playbackToggleRef.current;
+    const thumbFocused = thumbRefs.current.includes(document.activeElement as HTMLButtonElement | null);
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      prev(moveThumbFocus);
+      prev(thumbFocused);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      next(moveThumbFocus);
+      next(thumbFocused);
     }
   }
 
@@ -145,39 +115,18 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
     >
       <div className={styles.stage}>
         {active.type === "video" ? (
-          <>
-            <video
-              key={active.src}
-              ref={videoRef}
-              className={styles.stageMedia}
-              src={active.src}
-              poster={active.poster}
-              autoPlay={!reducedMotion}
-              loop
-              muted
-              playsInline
-              onPlay={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-              aria-label={active.alt}
-            />
-            <button
-              ref={playbackToggleRef}
-              type="button"
-              className={styles.playbackToggle}
-              onClick={togglePlayback}
-              aria-label={playing ? "Pause walkthrough video" : "Play walkthrough video"}
-            >
-              {playing ? (
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M5.9 3.917c.653 0 1.183.53 1.183 1.183v5.8c0 .653-.53 1.184-1.183 1.184H4.767c-.654 0-1.184-.53-1.184-1.184V5.1c0-.653.53-1.183 1.184-1.183zm5.334 0c.653 0 1.183.53 1.183 1.183v5.8c0 .653-.53 1.183-1.183 1.183H10.1c-.654 0-1.184-.53-1.184-1.184V5.1c0-.653.53-1.183 1.184-1.183z" />
-                </svg>
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M4.848 4.69a1.167 1.167 0 0 1 1.8-.98l5.125 3.31c.711.46.711 1.5 0 1.96l-5.125 3.31a1.167 1.167 0 0 1-1.8-.98z" />
-                </svg>
-              )}
-            </button>
-          </>
+          <video
+            key={active.src}
+            ref={videoRef}
+            className={styles.stageMedia}
+            src={active.src}
+            poster={active.poster}
+            autoPlay={!reducedMotion}
+            loop
+            muted
+            playsInline
+            aria-label={active.alt}
+          />
         ) : (
           <Image
             key={active.src}

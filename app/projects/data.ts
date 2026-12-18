@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Read",
     category: "project",
-    desc: "A personal reading app for EPUBs, PDFs, saved web articles, and Kindle imports. Built as a Flask web app with a native SwiftUI iPhone app that syncs highlights, notes, and reading position.",
+    desc: "A personal reading app for EPUBs, PDFs, saved web articles, and Kindle sync. Built as a Flask web app with a native SwiftUI iPhone app and KOReader WebDAV sync for articles, highlights, and reading position.",
     images: ["/read/hero-tilted-library.webp"],
     href: "/read",
     period: "2026",
