@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import useReducedMotion from "../components/useReducedMotion";
 import styles from "./read.module.css";
 
@@ -86,9 +86,27 @@ function ChevronRightIcon() {
 
 export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
   const active = slides[index];
+
+  useEffect(() => {
+    if (reducedMotion && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [reducedMotion]);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
 
   function selectSlide(nextIndex: number, moveThumbFocus = false) {
     setIndex(nextIndex);
@@ -122,17 +140,38 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
     >
       <div className={styles.stage}>
         {active.type === "video" ? (
-          <video
-            key={active.src}
-            className={styles.stageMedia}
-            src={active.src}
-            poster={active.poster}
-            autoPlay={!reducedMotion}
-            loop
-            muted
-            playsInline
-            aria-label={active.alt}
-          />
+          <>
+            <video
+              key={active.src}
+              ref={videoRef}
+              className={styles.stageMedia}
+              src={active.src}
+              poster={active.poster}
+              autoPlay={!reducedMotion}
+              loop
+              muted
+              playsInline
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              aria-label={active.alt}
+            />
+            <button
+              type="button"
+              className={styles.playbackToggle}
+              onClick={togglePlayback}
+              aria-label={playing ? "Pause walkthrough video" : "Play walkthrough video"}
+            >
+              {playing ? (
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M5.9 3.917c.653 0 1.183.53 1.183 1.183v5.8c0 .653-.53 1.184-1.183 1.184H4.767c-.654 0-1.184-.53-1.184-1.184V5.1c0-.653.53-1.183 1.184-1.183zm5.334 0c.653 0 1.183.53 1.183 1.183v5.8c0 .653-.53 1.183-1.183 1.183H10.1c-.654 0-1.184-.53-1.184-1.184V5.1c0-.653.53-1.183 1.184-1.183z" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.848 4.69a1.167 1.167 0 0 1 1.8-.98l5.125 3.31c.711.46.711 1.5 0 1.96l-5.125 3.31a1.167 1.167 0 0 1-1.8-.98z" />
+                </svg>
+              )}
+            </button>
+          </>
         ) : (
           <Image
             key={active.src}
