@@ -15,6 +15,10 @@ export const BACKPACK_ROUTES = {
     title: "Murph-e",
     description: "Building Murph-E Arcade at Hack the North 2026: spoken ideas become playable games on a homemade arcade machine, with hacker badges as controllers.",
   },
+  "/read": {
+    title: "Read · Shayaan Azeem",
+    description: "A calm personal reading app for EPUBs, PDFs, saved web articles, and Kindle imports across web and iPhone.",
+  },
   "/philosophy": {
     title: "Philosophy — Shayaan Azeem",
     description: "Shayaan Azeem's philosophy on effort and ambition.",
