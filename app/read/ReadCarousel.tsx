@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import styles from "./read.module.css";
 
 export type CarouselSlide =
@@ -86,23 +86,30 @@ function ChevronRightIcon() {
 
 export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = slides[index];
 
-  function prev() {
-    setIndex((current) => (current - 1 + slides.length) % slides.length);
+  function selectSlide(nextIndex: number, moveThumbFocus = false) {
+    setIndex(nextIndex);
+    if (moveThumbFocus) thumbRefs.current[nextIndex]?.focus();
   }
 
-  function next() {
-    setIndex((current) => (current + 1) % slides.length);
+  function prev(moveThumbFocus = false) {
+    selectSlide((index - 1 + slides.length) % slides.length, moveThumbFocus);
+  }
+
+  function next(moveThumbFocus = false) {
+    selectSlide((index + 1) % slides.length, moveThumbFocus);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const thumbFocused = thumbRefs.current.includes(document.activeElement as HTMLButtonElement | null);
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      prev();
+      prev(thumbFocused);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      next();
+      next(thumbFocused);
     }
   }
 
@@ -147,12 +154,14 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
             return (
               <button
                 key={slide.src}
+                ref={(el) => { thumbRefs.current[slideIndex] = el; }}
                 type="button"
                 role="tab"
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
                 aria-label={`Show slide ${slideIndex + 1} of ${slides.length}`}
                 className={`${styles.thumbButton} ${selected ? styles.thumbButtonActive : ""}`}
-                onClick={() => setIndex(slideIndex)}
+                onClick={() => selectSlide(slideIndex)}
               >
                 <Image
                   className={styles.thumbImage}
@@ -171,7 +180,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
           <button
             type="button"
             className={styles.arrowButton}
-            onClick={prev}
+            onClick={() => prev()}
             aria-label="Previous slide"
           >
             <ChevronLeftIcon />
@@ -182,7 +191,7 @@ export default function ReadCarousel({ slides = HERO_SLIDES }: { slides?: Carous
           <button
             type="button"
             className={styles.arrowButton}
-            onClick={next}
+            onClick={() => next()}
             aria-label="Next slide"
           >
             <ChevronRightIcon />
