@@ -5,7 +5,7 @@ import styles from "./index.module.css";
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout className={styles.home}>
       <div className={styles.intro}>
         <p>
           I study Applied Math at the University of Waterloo.
