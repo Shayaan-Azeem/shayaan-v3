@@ -44,8 +44,8 @@ export default function Home() {
           , or say hi over <CopyEmail />.
         </p>
       </div>
-      <section className={styles.section} aria-labelledby="selected-projects">
-        <h2 id="selected-projects">Selected Works</h2>
+      <section className={styles.section} aria-labelledby="fieldnotes">
+        <h2 id="fieldnotes">Fieldnotes</h2>
         <ul className={styles.list}>
           {SELECTED_WORKS.map(project => {
             const external = isExternal(project.href);
@@ -84,11 +84,6 @@ export default function Home() {
               </li>
             );
           })}
-        </ul>
-      </section>
-      <section className={styles.section} aria-labelledby="writing">
-        <h2 id="writing">Writing</h2>
-        <ul className={styles.list}>
           {HOME_WRITING.map(post => {
             const external = isExternal(post.href);
             return (

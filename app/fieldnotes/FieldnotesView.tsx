@@ -6,7 +6,7 @@ import styles from "../page.module.css";
 export default function Fieldnotes() {
   return (
     <Layout active="/fieldnotes" className={styles.fieldnotesPage}>
-      <DatedEntryList entries={POSTS} label="Writing" />
+      <DatedEntryList entries={POSTS} label="Fieldnotes" />
     </Layout>
   );
 }
