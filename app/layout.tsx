@@ -13,7 +13,7 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || "shayaan-v3.vercel.app"}`),
   title: "Shayaan Azeem",
-  description: "Shayaan Azeem is a software engineer studying Math and Philosophy at the University of Waterloo. Explore his projects, writing, and communities.",
+  description: "Shayaan Azeem is a software engineer studying Applied Math at the University of Waterloo. Explore his projects, writing, and communities.",
 };
 
 export default function RootLayout({

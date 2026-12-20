@@ -1,7 +1,7 @@
 export const BACKPACK_ROUTES = {
   "/": {
     title: "Shayaan Azeem",
-    description: "Shayaan Azeem is a software engineer studying Math and Philosophy at the University of Waterloo. Explore his projects, writing, and communities.",
+    description: "Shayaan Azeem is a software engineer studying Applied Math at the University of Waterloo. Explore his projects, writing, and communities.",
   },
   "/projects": {
     title: "Projects — Shayaan Azeem",

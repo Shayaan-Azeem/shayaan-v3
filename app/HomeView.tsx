@@ -14,7 +14,7 @@ export default function Home() {
     <Layout>
       <div className={styles.intro}>
         <p>
-          I study Math and Philosophy at the University of Waterloo.
+          I study Applied Math at the University of Waterloo.
         </p>
         <p>
           Previously, I built applied AI to help patients get medication at{" "}
