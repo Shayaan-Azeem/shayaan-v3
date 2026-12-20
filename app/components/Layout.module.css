@@ -1,21 +1,25 @@
 .container { width: 100%; max-width: 660px; margin: 0 auto; padding: 0 24px; }
-.header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 64px; margin-bottom: 32px; }
-.name { display: block; color: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
+.header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: nowrap; gap: 16px; margin-top: 64px; margin-bottom: 32px; }
+.name { display: block; white-space: nowrap; color: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
 .nav { display: flex; align-items: center; gap: 18px; }
-.navLink { display: flex; align-items: center; min-height: 32px; color: var(--text); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.012em; }
-.navLink:hover { color: var(--text); }
-.navLabel { display: inline; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 3px; }
-.navLink:hover .navLabel { text-decoration-color: currentColor; }
-.content { margin-bottom: 48px; }
-.innerContent { width: 100%; max-width: 640px; margin: 0 auto 24px; padding-inline: 20px; }
+.navLink { display: flex; align-items: center; white-space: nowrap; min-height: 32px; color: var(--muted); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.012em; transition: color 0.15s ease; }
+.navLink:hover, .navLink[aria-current="page"] { color: var(--text); }
+.navLabel { display: inline; }
+.content { margin-bottom: 0; }
+.innerContent { width: 100%; max-width: 640px; margin: 0 auto 12px; padding-inline: 20px; }
 .wideContent { max-width: none; padding-inline: clamp(20px, 4vw, 64px); }
-.navLink[aria-current="page"] .navLabel { text-decoration-color: currentColor; }
-@media (max-width: 480px) {
- .header { margin-top: 36px; margin-bottom: 28px; }
- .container { padding-inline: 24px; }
+@media (max-width: 520px) {
+  .header { margin-top: 36px; margin-bottom: 28px; gap: 12px; }
+  .container { padding-inline: 20px; }
+  .name { font-size: 0.9rem; }
+  .nav { gap: 12px; }
+  .navLink { font-size: 0.85rem; }
 }
 
-@media (max-width: 600px) {
-  .header { flex-direction: column; gap: 12px; }
-  .nav { gap: 20px; }
+@media (max-width: 390px) {
+  .container { padding-inline: 16px; }
+  .header { gap: 8px; }
+  .name { font-size: 0.85rem; }
+  .nav { gap: 8px; }
+  .navLink { font-size: 0.8rem; }
 }

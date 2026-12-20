@@ -13,7 +13,7 @@
   .intro .inlineLink { transition: text-decoration-color 150ms ease-out; }
 }
 .section { margin-top: 36px; }
-.section h2 { font-size: 0.95rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.15; margin-bottom: 0.9rem; }
+.section h2 { color: var(--muted); font-size: 0.875rem; font-weight: 400; letter-spacing: 0; line-height: 1.25; margin-bottom: 0.5rem; }
 .list { list-style: none; }
 .row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 10px 12px; margin-inline: -12px; border-radius: 8px; line-height: 1.5; }
 @media (hover: hover) {
@@ -21,7 +21,7 @@
 }
 .title { font-size: 1rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.25; min-width: 0; }
 .meta { flex-shrink: 0; color: #70706e; font-size: 0.75rem; font-weight: 400; line-height: 1rem; font-variant-numeric: tabular-nums; }
-.more { display: inline-flex; align-items: center; gap: 6px; color: #70706e; font-size: 0.875rem; padding-block: 12px; }
+.more { display: inline-flex; align-items: center; gap: 6px; color: #70706e; font-size: 0.875rem; padding-top: 8px; padding-bottom: 0; }
 .more:hover { color: var(--text); }
 .moreChevron { flex-shrink: 0; }
 @media (max-width: 480px) {

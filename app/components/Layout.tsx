@@ -4,7 +4,7 @@ import styles from "./Layout.module.css";
 
 const NAV = [
   { href: "/projects", label: "Projects" },
-  { href: "/fieldnotes", label: "Writing" },
+  { href: "/fieldnotes", label: "Fieldnotes" },
   { href: "/events", label: "Events" },
   { href: "/favourites", label: "Favourites" },
 ];
