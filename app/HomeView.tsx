@@ -14,11 +14,7 @@ export default function Home() {
     <Layout>
       <div className={styles.intro}>
         <p>
-          I am a student at the University of Waterloo and a Partner at{" "}
-          <a href="https://www.dormroomfund.com/" target="_blank" rel="noopener noreferrer">
-            Dorm Room Fund
-          </a>
-          .
+          I study Math and Philosophy at the University of Waterloo.
         </p>
         <p>
           Previously, I built applied AI to help patients get medication at{" "}
