@@ -21,7 +21,7 @@
 }
 .title { font-size: 1rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.25; min-width: 0; }
 .meta { flex-shrink: 0; color: #70706e; font-size: 0.75rem; font-weight: 400; line-height: 1rem; font-variant-numeric: tabular-nums; }
-.more { display: inline-flex; align-items: center; gap: 6px; color: #70706e; font-size: 0.875rem; padding-block: 12px; }
+.more { display: inline-flex; align-items: center; gap: 6px; color: #70706e; font-size: 0.875rem; padding-top: 8px; padding-bottom: 0; }
 .more:hover { color: var(--text); }
 .moreChevron { flex-shrink: 0; }
 @media (max-width: 480px) {

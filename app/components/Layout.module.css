@@ -2,11 +2,11 @@
 .header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: nowrap; gap: 16px; margin-top: 64px; margin-bottom: 32px; }
 .name { display: block; white-space: nowrap; color: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
 .nav { display: flex; align-items: center; gap: 18px; }
-.navLink { display: flex; align-items: center; white-space: nowrap; min-height: 32px; color: var(--text); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.012em; }
-.navLink:hover { color: var(--text); }
+.navLink { display: flex; align-items: center; white-space: nowrap; min-height: 32px; color: var(--muted); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.012em; transition: color 0.15s ease; }
+.navLink:hover, .navLink[aria-current="page"] { color: var(--text); }
 .navLabel { display: inline; }
-.content { margin-bottom: 48px; }
-.innerContent { width: 100%; max-width: 640px; margin: 0 auto 24px; padding-inline: 20px; }
+.content { margin-bottom: 0; }
+.innerContent { width: 100%; max-width: 640px; margin: 0 auto 12px; padding-inline: 20px; }
 .wideContent { max-width: none; padding-inline: clamp(20px, 4vw, 64px); }
 @media (max-width: 520px) {
   .header { margin-top: 36px; margin-bottom: 28px; gap: 12px; }
