@@ -52,9 +52,24 @@ export const SELECTED_WORKS: HomeProject[] = [
 
 export const HOME_WRITING: { title: string; date: string; href: string }[] = [
   {
+    title: "Can an agent make money entirely on its own?",
+    date: "2026-11-13",
+    href: "https://thetrilliumcompany.com/",
+  },
+  {
     title: "My Summer at Forus",
     date: "2026-10-15",
     href: "https://x.com/shayaan_azeem/status/2110789903562817941",
+  },
+  {
+    title: "Arcade machine that can generate any game",
+    date: "2026-09-20",
+    href: "/murph-e",
+  },
+  {
+    title: "Teaching agents to automate EHRs",
+    date: "2026-09-12",
+    href: "https://build.forus.com/ehr-browser-automation-ai-agents",
   },
   {
     title: "2025 Wrapped: In Pursuit of Global Minima",

@@ -1,9 +1,8 @@
-import FeaturedProjectRow from "./projects/FeaturedProjectRow";
 import WebsiteList from "./components/WebsiteList";
 import CopyEmail from "./components/CopyEmail";
 import Link from "./components/BackpackLink";
 import Layout from "./components/Layout";
-import { HOME_WRITING, SELECTED_WORKS } from "./homeData";
+import { HOME_WRITING } from "./homeData";
 import styles from "./index.module.css";
 
 function isExternal(href: string) {
@@ -47,43 +46,6 @@ export default function Home() {
       <section className={styles.section} aria-labelledby="fieldnotes">
         <h2 id="fieldnotes">Fieldnotes</h2>
         <ul className={styles.list}>
-          {SELECTED_WORKS.map(project => {
-            const external = isExternal(project.href);
-            return (
-              <li key={project.title}>
-                <FeaturedProjectRow project={project}>
-                  <div className={styles.projectText}>
-                    <Link
-                      className={styles.title}
-                      href={project.href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                    >
-                      {project.title}
-                    </Link>
-                    <span className={styles.meta}>{project.award || project.period}</span>
-                    {project.links ? (
-                      <div className={styles.projectLinks}>
-                        {project.links.map(link => {
-                          const linkExternal = isExternal(link.href);
-                          return (
-                            <Link
-                              key={link.label}
-                              href={link.href}
-                              target={linkExternal ? "_blank" : undefined}
-                              rel={linkExternal ? "noopener noreferrer" : undefined}
-                            >
-                              {link.label}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-                </FeaturedProjectRow>
-              </li>
-            );
-          })}
           {HOME_WRITING.map(post => {
             const external = isExternal(post.href);
             return (
