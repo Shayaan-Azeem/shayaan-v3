@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "./BackpackLink";
 import styles from "./Layout.module.css";
+import NavIcon from "./NavIcons";
 
 const NAV = [
   { href: "/projects", label: "Projects" },
@@ -28,7 +29,17 @@ function SiteHeader({ active }: { active?: string }) {
         </Link>
         <nav className={styles.nav} aria-label="Main navigation">
           {NAV.map(({ href, label }) => (
-            <Link key={href} href={href} title={label} className={styles.navLink} aria-current={active === href ? "page" : undefined}>
+            <Link
+              key={href}
+              href={href}
+              aria-label={label}
+              title={label}
+              className={styles.navLink}
+              aria-current={active === href ? "page" : undefined}
+            >
+              <span className={styles.navIcon}>
+                <NavIcon href={href} active={active === href} />
+              </span>
               <span className={styles.navLabel}>{label}</span>
             </Link>
           ))}
